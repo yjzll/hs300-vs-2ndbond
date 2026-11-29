@@ -42,7 +42,7 @@
   }
 
   function bondSeries() {
-    return state.mode === "cal" ? state.data.bond_cal : state.data.bond_core;
+    return state.mode === "cal" ? state.data.bond_cal : state.data.hs1;
   }
 
   function buildOption() {
@@ -79,11 +79,11 @@
           if (!ps || !ps.length) return "";
           var i = ps[0].dataIndex;
           var h = hsPct[i], b = bPct[i];
-          var ratio = bondSeries()[i] / d.hs300[i];
+          var ratio = bondSeries()[i] / d.hs3[i];
           var gap = b - h;
           return (
             '<div style="font-weight:600;margin-bottom:4px">' + d.dates[i] + "</div>" +
-            '<div style="color:#111">● 300全收益 &nbsp;' + fmtNum(d.hs300[i]) + " &nbsp;" + fmtPct(h, true) + "</div>" +
+            '<div style="color:#111">● 300全收益 &nbsp;' + fmtNum(d.hs3[i]) + " &nbsp;" + fmtPct(h, true) + "</div>" +
             '<div style="color:#7b2d8e">● 二级债基 &nbsp;&nbsp;&nbsp;' + fmtNum(bondSeries()[i]) + " &nbsp;" + fmtPct(b, true) + "</div>" +
             '<div style="color:#666;margin-top:4px">债基/300 = ' + fmt2(ratio) +
             " &nbsp;｜&nbsp; 差额 " + fmtPct(gap, true) + "</div>"
